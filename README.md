@@ -1,3 +1,19 @@
+# Erdős–Sárközy extremal question on products plus one (Erdős Problem 848)
+
+## Original statement
+
+For each positive integer $N$, let $C_N=\{n\in\{1,\ldots,N\}:n\equiv7\pmod{25}\}$. Call a set $A\subseteq\{1,\ldots,N\}$ admissible if all pairs $a,b\in A$ make $ab+1$ nonsquarefree, including pairs with $a=b$. Is it true for every $N$ that $C_N$ is admissible and that every admissible $A$ satisfies $|A|\leq |C_N|$?
+
+## Source or original work
+
+Paul Erdős, Some of my favourite problems in various branches of combinatorics, Le Matematiche 47(2) (1992), p. 239, Problem 23, second paragraph. Erdős attributes the problem jointly to himself and András Sárközy.
+
+## Definitions and assumptions
+
+$N$ is a positive integer. A positive integer is squarefree if no square of a prime divides it. The empty set is allowed.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
