@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b122044989f340b23225b0649dc150c0c8634fc7bbe4450b88182711692b5970",
-      "source": {
-        "revision": "5a555ceb4cb63ebd415b4cdbfb929900de2cbecc",
-        "path": "README.md",
-        "sha256": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy"
-        ],
-        "locator": "Le Matematiche 47(2) (1992), printed p. 239 (PDF p. 9), Problem 23, second paragraph.",
-        "prior_credit": "Paul Erdős and András Sárközy posed the question. Mehtaab Sawhney proved the result for sufficiently large endpoints. Alex Chengyu Li's 2026 manuscript and public Lean release give the positive answer for every positive endpoint."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $N$, let $C_N=\\{n\\in\\{1,\\ldots,N\\}:n\\equiv7\\pmod{25}\\}$. Call a set $A\\subseteq\\{1,\\ldots,N\\}$ admissible if all pairs $a,b\\in A$ make $ab+1$ nonsquarefree, including pairs with $a=b$. Is it true for every $N$ that $C_N$ is admissible and that every admissible $A$ satisfies $|A|\\leq |C_N|$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与萨尔科齐的乘积加一极值问题（埃尔德什第 848 题）",
           "value": "形式化数论中的一个精确极值问题。闭区间及相等元素构成的数对决定哪些有限集可行。给定的同余类提供可达到的下界，对任意可行集的比较给出相同的上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N=1 纳入外层量词且区间底集为 {1}。{1} 因对角值 2 无平方因子而不可行。N=6 时 C_N 为空，N=7 时 C_N={7} 且 25∣50，验证右端的包含和对角条件。",
+        "correspondence": {
+          "conclusion": "左合取给出 C_N 可行，右合取给出对每个可行 A 成立的 A.card≤C.card。由 C_N 本身取到等号，得到原问要求的精确最大值。",
+          "correspondence": "冻结稿第 5、13、31、35 行与 Target.lean 第 4–8 行逐项对应。原刊明确指出构造可行，直接有 25∣ab+1，因此把该条件与全称上界合在一起保持原问等价。正向证明给出最大值，反向否证指向某个超过 C_N 基数的可行集合。",
+          "definitions": "按 E848 索引明确的正整数闭区间解释序列。递增序列与 Finset ℕ 一一对应，同余等于模余数为 7，含非平凡平方因子等于 ¬Squarefree。",
+          "hypotheses": "N 是任意正自然数。比较集合须为 Finset.Icc 1 N 的子集，其内部所有数对，包括 a=b，都满足 ab+1 有非平凡平方因子。",
+          "reviewer": "site-review-XMEzYJ4hZNhhE75EYD0GYNwqlX2d3iHAe15DFkR-TR8",
+          "scope": "评审涵盖 Problem 23 第二问，也就是 E848。第一段同时提供共同提问者和上端 n，第一问的 ab 属于 E844。冻结稿的两种语言各检查题面 10 个和假设 1 个行内公式，使用随批 KaTeX 0.19.1 实际生成 HTML 和 MathML。",
+          "source_statement": "《Le Matematiche》47(2) (1992) 印刷第 239 页（PDF 第 9 页），Problem 23 第二段以“Assume next that”开头，先给出乘积加一条件及 7 mod 25 构造，再问该序列是否取到最大长度。"
+        },
+        "dependencies": "冻结 Lean 目标只引入 Mathlib。Li 固定发布中 ProblemCore.lean 第 15–27 行给出相同定义，PaperGeneratedCertificateProvider.lean 第 35–37 行的 all_N 给出右合取，SharpnessCore.lean 第 25–30 行的 originalA7_has_property 给出左合取。这里只核对发布源码、记录和摘要，未运行 Lean 或 Lake。",
+        "domains": "N 取正自然数，A 和 C_N 取集合化的自然数闭区间 [1,N] 中的有限集。乘积加一为正，空集可以作为可行集合。",
+        "evidence": {
+          "audit_sha256": "f1c5e93fab2bb0f83e08a9dfa3661e9adbffb0595732428e59c9d2194e0d15eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75136ac7375bb710404cc64297d567f698d30139e927369733f0447e221a6c67"
+        },
+        "nonvacuity": "对每个正 N 都有 C_N 作为可行见证，对任意从中选取的 a,b 都有 25∣ab+1。N≥7 时见证非空，较小 N 时空集仍可行并能达到基数零。",
+        "preparer": "site-publication-5a555ceb4cb63ebd415b4cdbfb929900de2cbecc",
+        "reviewer": "site-review-XMEzYJ4hZNhhE75EYD0GYNwqlX2d3iHAe15DFkR-TR8",
+        "source_sha256": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2",
+        "target_digest": "b122044989f340b23225b0649dc150c0c8634fc7bbe4450b88182711692b5970"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Le Matematiche 47(2) (1992), printed p. 239 (PDF p. 9), Problem 23, second paragraph.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and András Sárközy posed the question. Mehtaab Sawhney proved the result for sufficiently large endpoints. Alex Chengyu Li's 2026 manuscript and public Lean release give the positive answer for every positive endpoint.",
+        "revision": "5a555ceb4cb63ebd415b4cdbfb929900de2cbecc",
+        "sha256": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2"
+      },
+      "state": "ready",
+      "target_digest": "b122044989f340b23225b0649dc150c0c8634fc7bbe4450b88182711692b5970"
     }
   }
 }

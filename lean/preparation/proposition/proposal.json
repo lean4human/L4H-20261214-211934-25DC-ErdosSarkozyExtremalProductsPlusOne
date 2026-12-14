@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$",
+      "id": "positive-endpoint",
+      "lean_fragment": "∀ N : ℕ, 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "closed-interval",
+      "lean_fragment": "A ⊆ Finset.Icc 1 N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C_N=\\{n\\in\\{1,\\ldots,N\\}:n\\equiv7\\pmod{25}\\}$",
+      "id": "residue-class",
+      "lean_fragment": "let C := (Finset.Icc 1 N).filter (fun n => n % 25 = 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all pairs $a,b\\in A$ make $ab+1$ nonsquarefree, including pairs with $a=b$",
+      "id": "all-pairs",
+      "lean_fragment": "∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a * b + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer is squarefree if no square of a prime divides it.",
+      "id": "squarefree-definition",
+      "lean_fragment": "¬ Squarefree (a * b + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C_N$ is admissible",
+      "id": "attainment",
+      "lean_fragment": "Admissible C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every admissible $A$ satisfies $|A|\\leq |C_N|$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N → Admissible A → A.card ≤ C.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a555ceb4cb63ebd415b4cdbfb929900de2cbecc",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asserts both that the residue class is admissible and that its cardinality bounds every admissible subset of the same closed interval.",
+      "credit": "Paul Erdős and András Sárközy posed the question in Problem 23 of Erdős’s 1992 paper. Mehtaab Sawhney proved the sufficiently large case. Alex Chengyu Li’s 2026 manuscript and pinned Lean release establish the exact answer for every positive endpoint.",
+      "motivation": "The problem asks whether a simple congruence class gives the exact maximum for every finite interval. Requiring the condition for equal pairs changes which sets are admissible, and the inclusive right endpoint determines when a new member of the candidate class is available.",
+      "statement": "For each positive integer $N$, let $C_N=\\{n\\in\\{1,\\ldots,N\\}:n\\equiv7\\pmod{25}\\}$. Call a set $A\\subseteq\\{1,\\ldots,N\\}$ admissible if all pairs $a,b\\in A$ make $ab+1$ nonsquarefree, including pairs with $a=b$. Is it true for every $N$ that $C_N$ is admissible and that every admissible $A$ satisfies $|A|\\leq |C_N|$?",
+      "title": "Erdős–Sárközy extremal question on products plus one (Erdős Problem 848)"
+    },
+    "zh": {
+      "contribution": "形式化目标同时断言同余类可行，以及同一闭区间中每个可行子集的基数均不超过该同余类。",
+      "credit": "保罗·埃尔德什与安德拉什·萨尔科齐在 1992 年原刊问题 23 提出此问。Mehtaab Sawhney 证明了充分大端点的情形，Alex Chengyu Li 的 2026 年论文及固定 Lean 发布给出每个正端点的精确答案。",
+      "motivation": "本题问一个同余类能否在每个有限区间内给出精确最大值。对角数对决定单元素集是否可行，闭区间的右端决定新的同余类成员何时进入候选集。",
+      "statement": "对每个正整数 $N$，令 $C_N=\\{n\\in\\{1,\\ldots,N\\}:n\\equiv7\\pmod{25}\\}$。若集合 $A\\subseteq\\{1,\\ldots,N\\}$ 中任意 $a,b\\in A$ 都使 $ab+1$ 含有大于一的平方因子（包括 $a=b$），则该集合为可行集。问对每个 $N$，$C_N$ 是否都是可行集，而且任意可行集 $A$ 都满足 $|A|\\leq |C_N|$？",
+      "title": "埃尔德什与萨尔科齐的乘积加一极值问题（埃尔德什第 848 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-211934-25DC-ErdosSarkozyExtremalProductsPlusOne",
+  "review_scope": {
+    "boundary_cases": "N=1 纳入外层量词且区间底集为 {1}。{1} 因对角值 2 无平方因子而不可行。N=6 时 C_N 为空，N=7 时 C_N={7} 且 25∣50，验证右端的包含和对角条件。",
+    "correspondence": {
+      "conclusion": "左合取给出 C_N 可行，右合取给出对每个可行 A 成立的 A.card≤C.card。由 C_N 本身取到等号，得到原问要求的精确最大值。",
+      "correspondence": "冻结稿第 5、13、31、35 行与 Target.lean 第 4–8 行逐项对应。原刊明确指出构造可行，直接有 25∣ab+1，因此把该条件与全称上界合在一起保持原问等价。正向证明给出最大值，反向否证指向某个超过 C_N 基数的可行集合。",
+      "definitions": "按 E848 索引明确的正整数闭区间解释序列。递增序列与 Finset ℕ 一一对应，同余等于模余数为 7，含非平凡平方因子等于 ¬Squarefree。",
+      "hypotheses": "N 是任意正自然数。比较集合须为 Finset.Icc 1 N 的子集，其内部所有数对，包括 a=b，都满足 ab+1 有非平凡平方因子。",
+      "reviewer": "site-review-XMEzYJ4hZNhhE75EYD0GYNwqlX2d3iHAe15DFkR-TR8",
+      "scope": "评审涵盖 Problem 23 第二问，也就是 E848。第一段同时提供共同提问者和上端 n，第一问的 ab 属于 E844。冻结稿的两种语言各检查题面 10 个和假设 1 个行内公式，使用随批 KaTeX 0.19.1 实际生成 HTML 和 MathML。",
+      "source_statement": "《Le Matematiche》47(2) (1992) 印刷第 239 页（PDF 第 9 页），Problem 23 第二段以“Assume next that”开头，先给出乘积加一条件及 7 mod 25 构造，再问该序列是否取到最大长度。"
+    },
+    "dependencies": "冻结 Lean 目标只引入 Mathlib。Li 固定发布中 ProblemCore.lean 第 15–27 行给出相同定义，PaperGeneratedCertificateProvider.lean 第 35–37 行的 all_N 给出右合取，SharpnessCore.lean 第 25–30 行的 originalA7_has_property 给出左合取。这里只核对发布源码、记录和摘要，未运行 Lean 或 Lake。",
+    "domains": "N 取正自然数，A 和 C_N 取集合化的自然数闭区间 [1,N] 中的有限集。乘积加一为正，空集可以作为可行集合。",
+    "nonvacuity": "对每个正 N 都有 C_N 作为可行见证，对任意从中选取的 a,b 都有 25∣ab+1。N≥7 时见证非空，较小 N 时空集仍可行并能达到基数零。",
+    "preparer": "site-publication-5a555ceb4cb63ebd415b4cdbfb929900de2cbecc",
+    "reviewer": "site-review-XMEzYJ4hZNhhE75EYD0GYNwqlX2d3iHAe15DFkR-TR8",
+    "source_sha256": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2",
+    "target_digest": "b122044989f340b23225b0649dc150c0c8634fc7bbe4450b88182711692b5970"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy"
+    ],
+    "locator": "Le Matematiche 47(2) (1992), printed p. 239 (PDF p. 9), Problem 23, second paragraph.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and András Sárközy posed the question. Mehtaab Sawhney proved the result for sufficiently large endpoints. Alex Chengyu Li's 2026 manuscript and public Lean release give the positive answer for every positive endpoint.",
+    "revision": "5a555ceb4cb63ebd415b4cdbfb929900de2cbecc",
+    "sha256": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2"
+  },
+  "source_digest": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2",
+  "sources": {
+    "README.md": {
+      "sha256": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ N : ℕ, 0 < N →\n  let C := (Finset.Icc 1 N).filter (fun n => n % 25 = 7)\n  let Admissible := fun A : Finset ℕ => ∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a * b + 1)\n  Admissible C ∧\n    (∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N → Admissible A → A.card ≤ C.card)\n)\n",
+    "state": "preparing",
+    "target_digest": "b122044989f340b23225b0649dc150c0c8634fc7bbe4450b88182711692b5970"
+  },
+  "target_id": "proposition"
+}

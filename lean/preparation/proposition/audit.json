@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=1 已进入量词的范围，N=0 由正性排除，任意小正整数都需覆盖。",
+      "clause": "positive-endpoint",
+      "conclusion": "对于任何满足正性条件的 N，后续可行性和全称上界都必须成立。",
+      "definitions": "自然数类型 ℕ 加上严格正性 0 < N，对应题面所说的正整数。",
+      "dependencies": "只使用自然数的严格次序。Li 的全自然数定理在任意正 N 处特化。",
+      "hypotheses": "原刊第 239 页第一段设置区间上界 n，第二段沿用这个上界。",
+      "nonvacuity": "取 N=1 即满足正性，取 N=7 已能得到实际的非空构造。",
+      "quantifiers": "原问对任意区间上端 n 提问，外层全称量词覆盖每个正整数 N。",
+      "scope_and_credit": "Sawhney 第 1 页命题 1.1 的上界要求 N≥N₀。Li 第 10 页定理 8.3 处理每个正 N。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=7 时右端 7 必须进入 C_N。左端 1 在底集中，因 a=b=1 时 2 无平方因子而无法进入可行集。",
+      "clause": "closed-interval",
+      "conclusion": "比较对象和构造都使用同一个闭区间，两个边界均由同一底集定义。",
+      "definitions": "Finset.Icc 1 N 的成员关系是 1≤x 且 x≤N，二者都是非严格不等式。",
+      "dependencies": "靠有限集闭区间和子集关系表达，不需要移动端点。Li 的 ProblemCore.lean 第 19–27 行使用同一 Icc。",
+      "hypotheses": "严格递增的整数序列按 E848 索引的标准问题定义等价于闭区间内有限集合。",
+      "nonvacuity": "空集满足子集条件。N=7 时单元素集 {7} 同时满足范围与乘积条件。",
+      "quantifiers": "任意正 N 下遍历所有有限自然数集合 A，再要求每个成员处于指定区间。",
+      "scope_and_credit": "原刊显式给出 a_k≤n。下端 1 由固定 E848 索引和 Li 第 1 页的标准闭区间表述核实。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=6 时构造为空，N=7 时首次出现元素 7，N=32 时右端 32 也被收入。",
+      "clause": "residue-class",
+      "conclusion": "筛选得到全部满足 n≡7 mod 25 的元素，Lean 中以 C 表示这一个由 N 决定的集合。",
+      "definitions": "模数 25 大于余数 7，因此自然数余数等式逐项等价于同余条件。",
+      "dependencies": "使用 Finset.filter 与自然数取余。Li 的 OriginalA7 在 ProblemCore.lean 第 25–27 行逐字使用同一筛选。",
+      "hypotheses": "筛选的底集为 [1,N] 内的整数，同余条件同时用于可行性和基数比较。",
+      "nonvacuity": "构造在 N=7 时成为非空的实际候选，N 较小则仍有定义且可作为见证。",
+      "quantifiers": "在每个正整数 N 下遍历区间中所有元素，以同一个余数条件逐个筛选。",
+      "scope_and_credit": "原刊 Problem 23 第二段直接指出 7 mod 25 的构造。Li 第 1 页引入同一 C_N。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 N=1 时，{1} 因 1²+1=2 被排除。空集没有元素对，故可行。",
+      "clause": "all-pairs",
+      "conclusion": "每一个来自 A 的有序对必须给出非无平方因子的结论，特别包含 a=b 的平方加一。",
+      "definitions": "自然数乘积加一取 a*b+1，使用 Squarefree 的否定表达含非平凡平方因子。",
+      "dependencies": "Li 在 ProblemCore.lean 第 15–16 行采用同一谓词，并在第 55–61 行实际调用对角条件。",
+      "hypotheses": "可行性仅以两次成员资格为假设。它适用于构造自身，也作为任意比较集合的假设。",
+      "nonvacuity": "单元素集也要检查对角数对。{7} 通过该检查，因为 7²+1=50 可被 25 整除。",
+      "quantifiers": "对 a 和 b 分别全称量化，并分别要求 a∈A 和 b∈A，因此允许重复选取同一元素。",
+      "scope_and_credit": "原刊第二段用 never 且未列 i≠j。固定 E848 索引用 all a,b 与 a²+1 的说明确认对角范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 本身无平方因子，25 则含平方因子 5²。对角数对的判据仍是同一整除关系。",
+      "clause": "squarefree-definition",
+      "conclusion": "Lean 的 ¬Squarefree 对应英文 nonsquarefree 和中文含有大于一的平方因子。",
+      "definitions": "在正自然数上，某个素数平方整除等价于某个大于一的平方整数整除，因为每个大于一的整数都有素因子。",
+      "dependencies": "Mathlib 的 Squarefree 与这里的自然数整除语义相合。素因子的存在给出两种文字定义间的推导。",
+      "hypotheses": "自然数 a*b+1 是正数，所以数学稿中的正整数定义适用于全部相关数值。",
+      "nonvacuity": "在 C_N 中，乘积加一能取 50 等正值，25 的平方因子见证使谓词实际成立。",
+      "quantifiers": "可行性条件对任意内部数对的乘积加一施加，素数平方整除的判据逐个应用。",
+      "scope_and_credit": "原刊第二段给出 squarefree 的否定条件。Li 的 SharpnessCore.lean 第 16–22 行通过 5² 的整除证明该否定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 C_N 为空时全称成立。当 N=7 时唯一的对角对由 25∣50 验证。",
+      "clause": "attainment",
+      "conclusion": "25=5² 整除乘积加一，因此 C_N 是能达到自己基数的可行见证。",
+      "definitions": "可行性指内部任意 a,b 的非无平方因子条件。C 已是闭区间筛选的子集。",
+      "dependencies": "Li 的 SharpnessCore.lean 第 7–22 行给出整除和否定引理，第 25–30 行以它们证明 originalA7_has_property。",
+      "hypotheses": "两个因子都同余 7 模 25，模乘法使乘积加一同余 7²+1=50。",
+      "nonvacuity": "每个 N 都有确定见证 C_N，从 N=7 起该见证非空，所构造下界确实可达。",
+      "quantifiers": "对每个正 N，左合取项要求由该 N 定义的整个 C_N 满足所有数对。",
+      "scope_and_credit": "原刊第二段说明这个剩余类满足条件。Li 第 2 页命题 1.1 给出同一同余计算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 时确定上界 0。N=7 时上界为 1 且由 {7} 达到。一般情况包括所有有限前缀和无界尾部。",
+      "clause": "universal-upper-bound",
+      "conclusion": "全称上界与可行构造给出的下界合在一起，刻画 C_N 的基数就是最大值。",
+      "definitions": "比较量是 A 与 C_N 的有限集基数。原刊承接前一段所求的最大 k。",
+      "dependencies": "Li 的 all_N 直接给出 OriginalProblem848Statement，展开 ProblemCore.lean 第 19–23 行后与右合取项相同。",
+      "hypotheses": "要求 A 是 [1,N] 的子集且满足所有内部数对的条件，二者一起确定可行集合。",
+      "nonvacuity": "可取 A=C_N 使不等式达到等号，也可取空集使比较域对每个正 N 都非空。",
+      "quantifiers": "在每个正 N 下对任意有限集合 A 作统一比较，并为任意满足两项假设的 A 得到基数不等式。",
+      "scope_and_credit": "Li 第 10 页定理 8.3 合并定理 3.1 的有限前缀与定理 8.2 的尾部，Sawhney 的充分大结论作为部分解答引用。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75136ac7375bb710404cc64297d567f698d30139e927369733f0447e221a6c67",
+  "repository": "lean4human/L4H-20261214-211934-25DC-ErdosSarkozyExtremalProductsPlusOne",
+  "reviewer_operation": "site-review-XMEzYJ4hZNhhE75EYD0GYNwqlX2d3iHAe15DFkR-TR8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印刷第 239 页 Problem 23 第二段明确给出 ab+1 的条件、7 mod 25 的构造和极值问题，并沿用第一段的上端 n。固定 E848 索引把区间写成 {1,…,N} 并用所有 a,b 和对角 a²+1 说明范围。双语冻结稿与 Lean 覆盖正 N、闭区间、对角、可行构造和全称上界。因为 7²+1=50 可被 25 整除，原刊已给的可行性作为左合取可独立证实，右合取恰是原问其余的全部要求。Li 第 10 页定理 8.3 和第 2 页命题 1.1 给出这两个部分。同一管理投影的 Li 论文引文已保存 prior-solution，同时原刊历史分类仍为 open-question。",
+  "source_digest": "e68aa77a0d135dc8872e46f46cf43667195046ec3d5fc2d1fdaac4b9614f10f2",
+  "target_id": "proposition"
+}
